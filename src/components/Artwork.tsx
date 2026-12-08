@@ -1,5 +1,4 @@
-import React from 'react';
-import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Polygon, Rect, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import type { PosterKind } from '../data/events';
 
 type Props = { kind: PosterKind; height?: number };

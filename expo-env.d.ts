@@ -1,3 +1,3 @@
 /// <reference types="expo/types" />
 
-// Expo Router generates route types from the app directory.
+// NOTE: This file should not be edited and should be in your git ignore

@@ -1,6 +1,6 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
 import { BackHeader, PrimaryButton } from '../src/components/UI';
 import { COLORS } from '../src/theme';
 
@@ -12,7 +12,7 @@ export default function VerificationScreen() {
   const [digits, setDigits] = useState(['', '', '', '']);
   const [seconds, setSeconds] = useState(20);
   type TextInputRef = React.ElementRef<typeof TextInput>;
-  const inputs = useRef<Array<TextInputRef | null>>([]);
+  const inputs = useRef<(TextInputRef | null)[]>([]);
 
   useEffect(() => {
     if (seconds <= 0) return;

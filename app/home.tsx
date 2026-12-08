@@ -1,12 +1,12 @@
-import React, { useMemo, useState } from 'react';
-import { Alert, Modal, Pressable, ScrollView, StyleSheet, StatusBar, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { Alert, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomNavigation, CategoryPill, EventCard, EventRow, SectionTitle } from '../src/components/UI';
-import { EVENTS } from '../src/data/events';
 import { useApp } from '../src/context/AppContext';
-import { COLORS, SHADOW } from '../src/theme';
+import { EVENTS } from '../src/data/events';
+import { COLORS } from '../src/theme';
 
 const categories = [
   { title: 'Sports', icon: 'basketball-outline' as const, color: '#F15F58' },

@@ -1,14 +1,15 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import * as Location from 'expo-location';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
-import * as Location from 'expo-location';
-import { BottomNavigation } from '../src/components/UI';
 import { EventArtwork as PosterArtwork } from '../src/components/Artwork';
-import { EVENTS, type EventItem } from '../src/data/events';
+import { BottomNavigation } from '../src/components/UI';
 import { useApp } from '../src/context/AppContext';
+import { EVENTS, type EventItem } from '../src/data/events';
 import { COLORS, SHADOW } from '../src/theme';
 
 type Coordinates = { latitude: number; longitude: number };
@@ -152,20 +153,8 @@ export default function MapScreen() {
     return matchesCategory && matchesQuery;
   }), [category, query]);
   const mapKey = filteredEvents.map((event) => event.id).join('-') || 'no-events';
-  const mapHtml = useMemo(() => createMapHtml(filteredEvents, selectedId), [mapKey]);
+  const mapHtml = useMemo(() => createMapHtml(filteredEvents, selectedId), [filteredEvents, selectedId]);
   const selectedEvent = filteredEvents.find((event) => event.id === selectedId) ?? filteredEvents[0];
-
-  useEffect(() => {
-    if (filteredEvents.length && !filteredEvents.some((event) => event.id === selectedId)) {
-      setSelectedId(filteredEvents[0].id);
-      setRoute(null);
-      setGuidanceActive(false);
-    }
-  }, [mapKey, selectedId]);
-
-  useEffect(() => {
-    setMapLoaded(false);
-  }, [mapKey]);
 
   useEffect(() => {
     if (!mapLoaded) return;
@@ -304,8 +293,8 @@ export default function MapScreen() {
 
   return (
     <View style={styles.page}>
-      <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
-      <WebView
+      <StatusBar style="dark" />
+      <MapWebView
         key={mapKey}
         ref={mapRef}
         source={{ html: mapHtml }}
@@ -515,3 +504,19 @@ const styles = StyleSheet.create({
   loading: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(248,248,250,0.72)' },
   loadingText: { color: COLORS.muted, fontSize: 13, marginTop: 9 },
 });
+
+type MapWebViewProps = {
+  ref?: React.RefObject<WebView | null>;
+  source: { html: string };
+  originWhitelist: string[];
+  javaScriptEnabled: boolean;
+  domStorageEnabled: boolean;
+  scrollEnabled: boolean;
+  bounces: boolean;
+  userAgent: string;
+  onLoadEnd: () => void;
+  onMessage: (event: WebViewMessageEvent) => void;
+  style: object;
+};
+
+const MapWebView = WebView as unknown as React.ComponentType<MapWebViewProps>;
